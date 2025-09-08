@@ -1,6 +1,8 @@
 # EcoTrack
 
-Monorepo com backend (FastAPI/Python) e frontend (ReactJS/Javascript/TailwindCSS) para monitorar hábitos de consumo com impacto ambiental.
+Repositório com backend (FastAPI/Python) e frontend (ReactJS/Javascript/TailwindCSS) para monitorar hábitos de consumo com impacto ambiental.
+
+Projeto feito como parte de avaliação do laboratório de desenvolvimento fullstack no meu curso de bacharelado em Engenharia de Software (FAMETRO)
 
 ## Estrutura
 
