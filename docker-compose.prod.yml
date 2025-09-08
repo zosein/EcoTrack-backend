@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ecotrack}
+      POSTGRES_USER: ${POSTGRES_USER:-ecouser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ecopass}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongodata:/data/db
+
+  backend:
+    image: ghcr.io/${REPO_OWNER:-your-org}/eco-track-backend:latest
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://ecouser:ecopass@postgres:5432/ecotrack}
+      MONGODB_URL: ${MONGODB_URL:-mongodb://mongo:27017/ecotrack}
+    depends_on:
+      - postgres
+      - mongo
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: ghcr.io/${REPO_OWNER:-your-org}/eco-track-frontend:latest
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:
+  mongodata:
